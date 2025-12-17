@@ -1,0 +1,14 @@
+{
+  "name": "chatbot-ai",
+  "version": "1.0.0",
+  "description": "Chatbot sử dụng Perplexity API",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.x"
+  }
+}

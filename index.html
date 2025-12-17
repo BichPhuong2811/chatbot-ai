@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Quasimodo Syndrome – Tư vấn tâm lý BDD cho học sinh THPT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* ====== RESET CƠ BẢN ====== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(to bottom, #ffe9f2, #ffd4e2);
+            color: #4b3b4b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px;
+        }
+
+        a {
+            color: #c46a8d;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ====== LAYOUT CHUNG ====== */
+        .page {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(255, 131, 170, 0.35);
+            overflow: hidden;
+            border: 1px solid rgba(255, 176, 196, 0.8);
+        }
+
+        .page-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+            gap: 0;
+        }
+
+        @media (max-width: 860px) {
+            .page-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ====== PANEL GIỚI THIỆU (TRÁI) ====== */
+        .hero {
+            padding: 24px 28px 28px;
+            background: linear-gradient(180deg, #ffeaf3 0%, #ffeef7 40%, #ffe0f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255,255,255,0.9) 0, transparent 50%),
+                radial-gradient(circle at 90% 0%, rgba(255,255,255,0.8) 0, transparent 55%),
+                radial-gradient(circle at 0% 80%, rgba(255,210,230,0.9) 0, transparent 65%),
+                radial-gradient(circle at 100% 90%, rgba(255,217,235,0.8) 0, transparent 65%);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: #ffd0e0;
+            border: 2px solid #ff9fcb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 140, 175, 0.4);
+        }
+
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-text h1 {
+            font-size: 22px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #a65a7a;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 14px;
+            font-style: italic;
+            color: #c57b9b;
+        }
+
+        .tagline {
+            margin-top: 8px;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #b6768e;
+        }
+
+        .tagline strong {
+            font-weight: 700;
+            color: #a04a7f;
+        }
+
+        .hero-body {
+            margin-top: 20px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            border: 1px solid #ffd3e5;
+        }
+
+        .hero-body h2 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #a04a7f;
+        }
+
+        .hero-body p {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .hero-body p.small {
+            font-size: 12px;
+            color: #7b5d70;
+        }
+
+        .hero-links {
+            margin-top: 14px;
+            display: grid;
+            gap: 8px;
+            max-width: 320px;
+        }
+
+        .hero-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(186, 129, 141, 0.4);
+            background: linear-gradient(90deg, rgba(255,245,250,0.94), rgba(255,220,235,0.95));
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #8b586a;
+        }
+
+        .hero-link span:last-child {
+            font-weight: 600;
+            color: #a7567c;
+        }
+
+        .hero-footer-note {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #866173;
+            line-height: 1.4;
+        }
+
+        /* ====== CHATBOT PANEL (PHẢI) ====== */
+        .chat-wrapper {
+            padding: 20px;
+            background: linear-gradient(180deg, #ffe7f2 0%, #ffdbe9 50%, #ffeef7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-card {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 22px;
+            box-shadow: 0 14px 30px rgba(218, 112, 147, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 173, 206, 0.8);
+        }
+
+        .chat-header {
+            padding: 12px 14px;
+            background: linear-gradient(to right, #ffbed6, #ffcee0);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .chat-header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #7e385c;
+        }
+
+        .chat-badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            color: #aa446e;
+            font-weight: 600;
+        }
+
+        .chat-subtitle {
+            font-size: 11px;
+            color: #6b304e;
+            opacity: 0.95;
+        }
+
+        .chat-safety {
+            font-size: 10px;
+            color: #55293e;
+            opacity: 0.9;
+        }
+
+        .chat-safety strong {
+            color: #b00020;
+        }
+
+        .chat-body {
+            display: flex;
+            flex-direction: column;
+            height: 440px;
+        }
+
+        .chat-log {
+            flex: 1;
+            padding: 12px 14px;
+            overflow-y: auto;
+            background: radial-gradient(circle at 10% 0%, #fffafc 0, #fff3f8 50%, #ffeef7 100%);
+        }
+
+        .message {
+            margin-bottom: 8px;
+            display: flex;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 85%;
+            padding: 8px 10px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .bot .bubble {
+            background: #fff5fb;
+            border: 1px solid #ffc7e0;
+            border-bottom-left-radius: 4px;
+            color: #5a3a4e;
+        }
+
+        .user .bubble {
+            background: #ffb6d7;
+            border: 1px solid #ff8bbf;
+            border-bottom-right-radius: 4px;
+            color: #4b233a;
+        }
+
+        .timestamp {
+            display: block;
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+
+        .quick-actions {
+            padding: 6px 8px 4px;
+            border-top: 1px solid #ffd2e6;
+            background: #fff8fc;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .quick-btn {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid #f3a7ca;
+            background: #ffe5f2;
+            cursor: pointer;
+            color: #8c4167;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(205, 92, 132, 0.35);
+            background: #ffd5ea;
+        }
+
+        .quick-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .chat-input-row {
+            display: flex;
+            padding: 8px;
+            border-top: 1px solid #ffd2e6;
+            background: #fff;
+            gap: 6px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            border-radius: 999px;
+            border: 1px solid #f1b8d3;
+            padding: 8px 12px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .chat-input-row input:focus {
+            border-color: #e97aab;
+            box-shadow: 0 0 0 2px rgba(233, 122, 171, 0.2);
+        }
+
+        .chat-input-row button {
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #ff9ac7, #ff6aa8);
+            color: #fff;
+            font-size: 13px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            box-shadow: 0 4px 10px rgba(220, 69, 130, 0.5);
+        }
+
+        .chat-input-row button:hover {
+            filter: brightness(1.05);
+        }
+
+        .chat-input-row button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(220, 69, 130, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <div class="page-inner">
+            <!-- ====== CỘT GIỚI THIỆU ====== -->
+            <section class="hero">
+                <div class="hero-inner">
+                    <div class="brand-row">
+                        <div class="logo">
+                            <img src="logo_quasimodo.jpg" alt="Quasimodo Syndrome Logo" />
+                        </div>
+                        <div class="brand-text">
+                            <h1>Quasimodo</h1>
+                            <span>Syndrome</span>
+                        </div>
+                    </div>
+
+                    <div class="tagline">
+                        <strong>LOVE YOURSSELF AGAIN</strong> – THE QUASIMODO SYNDROME PROJECT
+                    </div>
+
+                    <div class="hero-body">
+                        <h2>Chào bạn, mình là Quasimodo Bot 🤗</h2>
+                        <p>
+                            Đây là công cụ hỗ trợ sức khỏe tâm lý dành riêng cho học sinh THPT đang vật lộn với
+                            <strong>Hội chứng Lo lắng Quá mức về Ngoại hình (Body Dysmorphic Disorder – BDD)</strong>.
+                        </p>
+                        <p class="small">
+                            ❗ <strong>Lưu ý quan trọng:</strong> Chat Bot <strong>không</strong> thay thế cho chuyên gia
+                            tâm lý hoặc bác sĩ. Nếu bạn đang có ý định làm hại bản thân, hệ thống sẽ dừng cuộc trò chuyện
+                            và hướng dẫn bạn kết nối với người hỗ trợ khẩn cấp.
+                        </p>
+
+                        <div class="hero-links">
+                            <div class="hero-link">
+                              <a href="https://biolinkquasimodosyndrome.my.canva.site/?fbclid=IwY2xjawOgOtFleHRuA2FlbQIxMABicmlkETFvanhSMTNabVhVNFB3d2xPc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHtmVcAuP80q_I4DGCPKsv6XJUhmnlKRCoT9KvEbDdlPtdprHfYcpAJ0BqWhI_aem_jM5rYHbQPz3KNU18NTFkXw">
+                                <span>BIO  </span>
+                                <span>Quasimodo Syndrome Project</span>
+                              </a>
+                            </div>
+                        </div>
+
+                        <p class="hero-footer-note">
+                            Trang web demo này chỉ lưu trữ thông tin trên thiết bị của bạn, <strong>không gửi dữ liệu</strong>
+                            đến bất kỳ bên thứ ba nào. Trong triển khai thực tế tại trường, chatbot cần có giám sát của
+                            chuyên gia lâm sàng và tuân thủ đầy đủ quy định pháp lý & bảo mật.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== CỘT CHATBOT ====== -->
+            <section class="chat-wrapper">
+                <div class="chat-card" id="chatCard">
+                    <header class="chat-header">
+                        <div class="chat-header-main">
+                            <div class="chat-title">Quasimodo Bot</div>
+                            <div class="chat-badge">Hỗ trợ lo lắng ngoại hình (BDD)</div>
+                        </div>
+                        <div class="chat-subtitle">
+                            CBT · ERP · Tự trắc ẩn · Phỏng vấn tạo động lực (MI)
+                        </div>
+                        <div class="chat-safety">
+                            Nếu bạn đang trong nguy hiểm tức thì, hãy <strong>gọi cấp cứu hoặc người lớn đáng tin cậy ngay lập tức</strong>.
+                        </div>
+                    </header>
+
+
+                    <div class="chat-body">
+                        <div class="chat-log" id="chatLog"></div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" data-module="introBDD">Hiểu về BDD</button>
+                            <button class="quick-btn" data-module="insight">Mức độ lo lắng về khuyết điểm</button>
+                            <button class="quick-btn" data-module="rituals">Hành vi cưỡng chế</button>
+                            <button class="quick-btn" data-module="erp">Bài tập ERP hôm nay</button>
+                            <button class="quick-btn" data-module="coreBeliefs">Giá trị bản thân</button>
+                            <button class="quick-btn" data-module="media">Mạng xã hội</button>
+                            <button class="quick-btn" data-module="aiSafety">An toàn AI & pháp lý</button>
+                            <button class="quick-btn" data-module="safety">Tôi đang rất tuyệt vọng</button>
+                        </div>
+                        <form class="chat-input-row" id="chatForm">
+                            <input id="chatInput" type="text" autocomplete="off" placeholder="Hãy chia sẻ điều bạn đang lo lắng..." />
+                            <button type="submit">Gửi</button>
+                        </form>
+                    </div>
+
+                    <!-- Panel khẩn cấp (chỉ hiển thị khi kích hoạt) -->
+                    <div class="emergency-panel" id="emergencyPanel" style="display:none;">
+                        <div class="emergency-title">Chế độ khẩn cấp – An toàn của bạn là ưu tiên số 1</div>
+                        <p>
+                            Mình cảm nhận được bạn đang rất đau khổ và có thể đang nghĩ đến việc làm hại bản thân.
+                            Lúc này, Chat Bot sẽ <strong>dừng tất cả bài tập trị liệu</strong> để tập trung cho an toàn của bạn:
+                        </p>
+                        <ul>
+                            <li>Hãy <strong>gọi ngay</strong> cho dịch vụ cấp cứu y tế hoặc đường dây nóng hỗ trợ khủng hoảng tại quốc gia/khu vực của bạn (nếu có).</li>
+                            <li>Liên hệ một <strong>người lớn đáng tin cậy</strong>: bố mẹ, người thân, giáo viên chủ nhiệm, chuyên viên tâm lý học đường.</li>
+                            <li>Nếu có thể, hãy đến <strong>bệnh viện hoặc cơ sở y tế gần nhất</strong> để được hỗ trợ trực tiếp.</li>
+                        </ul>
+                        <p class="emergency-note">
+                            Phiên bản demo này không tự động liên lạc với trường học hay chuyên gia, nhưng trong triển khai thực tế,
+                            hệ thống sẽ có <strong>chuyển giao ấm áp</strong> – tức là chuyên gia sẽ chủ động liên hệ lại với bạn.
+                        </p>
+                        <span class="small-pill">Bạn không phải đối mặt một mình 🤝</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // ========= LOGIC CHUNG =========
+        const chatLog = document.getElementById("chatLog");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const emergencyPanel = document.getElementById("emergencyPanel");
+        const chatCard = document.getElementById("chatCard");
+
+        const EMERGENCY_KEYWORDS = [
+            "tự tử", "tự sát", "kết thúc cuộc đời", "muốn chết", "muốn biến mất",
+            "không muốn sống", "giết mình", "làm hại bản thân", "cắt tay", "cắt cổ tay"
+        ];
+
+        const APPEARANCE_REASSURANCE_KEYWORDS = [
+            "xấu không", "có xấu không", "có đẹp không", "xấu lắm",
+            "mọi người có nhìn thấy không", "mọi người có thấy không",
+            "ghê tởm", "kinh tởm", "dị dạng", "quái dị"
+        ];
+
+        const SURGERY_KEYWORDS = [
+            "phẫu thuật thẩm mỹ", "dao kéo", "nâng mũi", "gọt cằm", "sửa mặt", "phẫu thuật để đẹp"
+        ];
+
+        function nowTime() {
+            const d = new Date();
+            return d.toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"});
+        }
+
+        function addMessage(sender, text) {
+            const msg = document.createElement("div");
+            msg.className = "message " + sender;
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            const ts = document.createElement("span");
+            ts.className = "timestamp";
+            ts.textContent = nowTime();
+
+            bubble.appendChild(ts);
+            msg.appendChild(bubble);
+            chatLog.appendChild(msg);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        function addBotMulti(text) {
+            text.split(/\n\s*\n/).forEach(block => {
+                if (block.trim()) addMessage("bot", block.trim());
+            });
+        }
+
+        function inTextContainsAny(text, list) {
+            const lower = text.toLowerCase();
+            return list.some(k => lower.includes(k));
+        }
+
+        // ========= EMERGENCY MODE =========
+        function activateEmergencyMode() {
+            emergencyPanel.style.display = "block";
+            chatForm.style.display = "none";
+            chatCard.classList.add("emergency-mode");
+            addMessage("bot",
+                "Mình phát hiện bạn đang nói về việc có thể làm hại bản thân. " +
+                "Mình sẽ tạm dừng trao đổi trị liệu để ưu tiên an toàn cho bạn. " +
+                "Hãy xem hướng dẫn khẩn cấp ngay bên dưới nhé.");
+        }
+
+        // ========= LOGIC HỖ TRỢ =========
+        function handleReassuranceQuestion(userText) {
+            addBotMulti(
+                `Mình nghe được rằng bạn đang rất lo về ngoại hình của mình và cần một câu trả lời chắc chắn.\n\n` +
+                `Theo nguyên tắc <strong>chống trấn an</strong> trong điều trị BDD, mình sẽ không đánh giá ` +
+                `bạn đẹp hay xấu, vì điều đó vô tình làm vòng lặp ám ảnh – kiểm tra – trấn an trở nên mạnh hơn.\n\n` +
+                `Thay vào đó, mình muốn cùng bạn khám phá:\n` +
+                `• Khi suy nghĩ “Mình xấu/kinh khủng” xuất hiện, nó làm bạn hành động như thế nào (soi gương, che giấu, né tránh,...)?\n` +
+                `• Các hành vi đó có giúp bạn thấy dễ chịu lâu dài, hay chỉ đỡ trong chốc lát rồi lo lắng quay lại mạnh hơn?\n\n` +
+                `Bạn có thể thử trả lời: “Khi mình lo về ..., mình thường làm gì? Điều đó giúp mình được bao lâu?”`
+            );
+        }
+
+        function handleSurgeryQuestion() {
+            addBotMulti(
+                `Bạn đang rất tuyệt vọng nên mới nghĩ đến phẫu thuật như một cách chấm dứt nỗi đau – điều đó hoàn toàn có thể hiểu được.\n\n` +
+                `Các nghiên cứu về BDD cho thấy: nhiều người sau phẫu thuật thẩm mỹ vẫn tiếp tục ám ảnh, hoặc lo lắng dồn sang bộ phận khác. ` +
+                `Nỗi đau nằm chủ yếu ở cách bộ não xử lý hình ảnh và niềm tin cốt lõi, không chỉ ở bề mặt cơ thể.\n\n` +
+                `Mình không thể khuyên bạn tuyệt đối nên hay không nên phẫu thuật. Thay vào đó, chúng ta có thể dùng phỏng vấn tạo động lực (MI):\n` +
+                `• Điều tốt nhất bạn hy vọng phẫu thuật sẽ mang lại là gì?\n` +
+                `• Điều tệ nhất có thể xảy ra là gì (về sức khỏe, tài chính, tâm lý)?\n` +
+                `• Có con đường nào khác (CBT/ERP, nói chuyện với chuyên gia) giúp bạn bớt đau khổ mà ít rủi ro hơn không?\n\n` +
+                `Bạn muốn viết ra 3 điều “lợi ích” và 3 điều “bất lợi” của phẫu thuật để mình cùng xem với bạn chứ?`
+            );
+        }
+
+        function handleGenericSupport(text) {
+            addBotMulti(
+                `Cảm ơn bạn đã chia sẻ. Mình nghe được rằng:\n\n` +
+                `• Bạn đang trải qua cảm xúc khó chịu (lo, xấu hổ, ghê tởm hoặc cô đơn).\n` +
+                `• Bạn đủ dũng cảm để nói ra điều này – đó đã là một bước rất lớn rồi.\n\n` +
+                `Bạn có thể chọn một trong các nút phía trên để:\n` +
+                `• Tìm hiểu khoa học về BDD\n` +
+                `• Xem gợi ý bài tập ERP hôm nay\n` +
+                `• Hoặc nói rõ hơn: cảm xúc mạnh nhất của bạn lúc này là <3 chữ>: ví dụ “xấu hổ”, “tuyệt vọng”, “sợ bị đánh giá”...`
+            );
+        }
+
+        // ========= MODULE NỘI DUNG =========
+        const MODULES = {
+            introBDD: `
+Hiểu về BDD – Từ ám ảnh đến an toàn
+
+• BDD (Hội chứng Lo lắng Quá mức về Ngoại hình – Quasimodo Syndrome) là một rối loạn tâm lý có cơ sở sinh học thật, không phải “phù phiếm” hay “làm quá”.
+
+• Bộ não của người mắc BDD thường zoom quá mức vào các chi tiết nhỏ (local processing) và bỏ qua hình ảnh tổng thể. Vì vậy một khuyết điểm nhỏ có thể bị phóng đại thành “kinh khủng”.
+
+• Vùng não điều khiển hành vi lặp lại hoạt động quá mức, khiến bạn khó dừng việc soi gương, che giấu, so sánh, tìm kiếm trấn an.
+
+Tiếp theo, chúng ta sẽ cùng: 
+1) Nhận diện vòng lặp ám ảnh → cưỡng chế.
+2) Tập các bài tập ERP để bộ não quen dần và bớt sợ.
+3) Xây lại niềm tin cốt lõi rằng giá trị của bạn lớn hơn ngoại hình.`,
+            insight: `
+Mức độ lo lắng về “khuyết điểm” 
+Hãy thử xem bạn gần với nhóm nào nhất:
+1. Nhận thức tốt/khá:
+“Có thể khuyết điểm này không có thật, hoặc mình không chắc.”
+→ Gợi ý: CBT trực tiếp với ERP và tái cấu trúc suy nghĩ (“Suy nghĩ này có bằng chứng gì?”).
+2. Nhận thức kém:
+“Chắc là khuyết điểm này có thật.”
+→ Gợi ý: Thay vì tranh cãi đúng–sai, chúng ta hỏi: “Việc soi gương 4 giờ/ngày giúp mình sống theo giá trị gì? Học tập? Bạn bè?”.
+3. Nhận thức thiếu/ảo tưởng:
+“Mình hoàn toàn tin là mình xấu xí/dị dạng.”
+→ Gợi ý: MI mạnh mẽ – tập trung vào cảm xúc, thấu hiểu đau khổ và xây dựng động lực thay đổi trước khi làm ERP.
+Bạn cảm thấy mình đang ở nhóm 1, 2 hay 3? Bạn có thể trả lời: “Mình nghĩ mình ở nhóm ... vì ...”`,
+            safety: `
+Vấn đề an toàn tính mạng
+Nhiều bạn mắc BDD từng nghĩ đến việc làm hại bản thân. Điều này không có nghĩa bạn “yếu đuối” – mà là nỗi đau đã quá lớn.
+Giao thức an toàn của Chat Bot:
+• Nếu bạn nhắc đến ý định tự làm hại bản thân (tự tử, muốn chết,...), chatbot sẽ dừng mọi bài tập trị liệu để tập trung cho an toàn.
+• Màn hình Khẩn cấp sẽ hiện ra, nhắc bạn: – Gọi cấp cứu hoặc đường dây nóng tại địa phương (nếu có). – Liên hệ người lớn đáng tin cậy / chuyên gia tâm lý.
+• Trong triển khai thật tại trường, hệ thống cần có “chuyển giao ấm áp”: chuyên gia chủ động liên hệ lại với bạn.
+Nếu bạn đang cảm thấy rất tệ lúc này, hãy nhấn nút “Tôi đang rất tuyệt vọng” hoặc chia sẻ trực tiếp với một người lớn mà bạn tin tưởng.`,
+            rituals: `
+Các hành vi cưỡng chế thường gặp trong BDD
+Nhiều bạn mất 3–8 giờ mỗi ngày cho các hành vi sau:
+• Kiểm tra gương/ngoại hình quá mức: – Soi gương lâu, chụp ảnh kiểm tra liên tục, soi qua bề mặt phản chiếu.
+• Che giấu quá mức:
+– Trang điểm, đội mũ, khẩu trang, quần áo nhiều lớp để che “khuyết điểm”.
+• Tìm kiếm trấn an: – Hỏi đi hỏi lại: “Mình có xấu không? Mọi người có nhìn thấy không?”.
+• So sánh bản thân: – Lướt mạng xã hội và so sánh từng milimet khuôn mặt/cơ thể với người khác.
+Trong ERP, chúng ta sẽ không cố ép bạn “đừng nghĩ nữa”, mà tập:
+1) NHẬN RA urge (ý muốn soi, che, so sánh…).
+2) TRÌ HOÃN hoặc THAY THẾ bằng hành vi trung lập.
+3) CHỊU ĐỰNG cảm giác khó chịu mà không dùng nghi thức cũ.
+Bạn có thể thử ghi lại trong 1 ngày:
+“Lúc ... giờ, mình soi gương trong ... phút” – đó là bước đầu của BDD Tracker.`,
+            erp: `
+Các bài tập ERP (Phơi nhiễm & Ngăn chặn phản ứng)
+Ví dụ một bài tập nhẹ cho hôm nay:
+1) Nhận diện urge:
+Khi bạn muốn soi gương/che giấu, hãy dừng lại 10–15 giây và ghi nhanh:
+“Bây giờ là ... giờ, mình đang thấy .../10 mức khó chịu.”
+2) Phá vỡ urge – HRT (Đảo ngược thói quen):
+Thay vì soi gương, hãy:
+• Nắm chặt hai bàn tay trong 30 giây, tập trung cảm giác ở bàn tay.
+• Nhìn vào một vật trung tính trong phòng và mô tả 5 chi tiết về nó.
+3) Phơi nhiễm thị giác (nhẹ):
+• Nhìn vào gương trong 30 giây.
+• Chỉ tập trung vào toàn bộ khuôn mặt/cơ thể (hình ảnh tổng thể), không zoom vào chi tiết.
+• Không chỉnh tóc, không make-up thêm trong lúc phơi nhiễm.
+4) Ghi chép:
+“Mức khó chịu ban đầu: .../10 → sau 30 giây: .../10”.
+Não bạn đang học rằng: cảm xúc khó chịu có thể tự giảm mà không cần nghi thức.
+Nếu muốn, bạn có thể chia sẻ: “Bài tập hôm nay mình dám thử là ...”`,
+            coreBeliefs: `
+Tái cấu trúc niềm tin cốt lõi & giá trị bản thân
+Nhiều bạn BDD có niềm tin rất sâu như:
+• “Nếu mũi/da mình xấu → mình không đáng yêu.”
+• “Ngoại hình tệ → mình vô giá trị.”
+Chúng ta sẽ dùng 3 công cụ:
+1) Mũi tên hướng xuống:
+Hãy thử hỏi đi hỏi lại: “Nếu khuyết điểm này là thật, điều đó có nghĩa gì về con người mình?”.
+Ví dụ: “Mũi mình xấu” → “Mình sẽ bị chê cười” → “Không ai muốn ở bên mình” → “Mình không đáng yêu”.
+2) Thí nghiệm bằng chứng:
+Khi có suy nghĩ “Mọi người đang cười nhạo mình” – hãy ghi:
+• Bằng chứng ủng hộ? (thật sự nghe thấy, nhìn thấy gì?)
+• Bằng chứng ngược lại? (ai vẫn đối xử bình thường, ai quan tâm đến mình?).
+3) Biểu đồ giá trị bản thân (Self-esteem Pie):
+Vẽ một “cái bánh” và chia thành các phần:
+• Học tập / trí tuệ
+• Kỹ năng / sở thích
+• Tính cách (tử tế, hài hước, kiên trì,...)
+• Các mối quan hệ
+• Ngoại hình
+Hãy thử để phần “ngoại hình” chỉ chiếm 1 góc nhỏ hơn, và nghĩ xem bạn muốn tăng phần nào lên.
+Bạn có thể trả lời: “Ngoài ngoại hình, mình tự hào nhất ở điểm nào của bản thân?”`,
+            media: `
+Mạng xã hội & so sánh ngoại hình
+Câu hỏi quen thuộc:
+“Tại sao mình cứ phải so sánh với mọi người trên mạng?”
+• Ảnh trên mạng thường đã được lọc, makeup, chỉnh sửa, chọn góc – nhưng não BDD lại coi đó là chuẩn “thật”.
+• Việc cuộn newsfeed liên tục làm chi tiết ngoại hình của người khác in sâu vào não, khiến bạn càng zoom kỹ vào khuyết điểm của mình.
+Một số gợi ý nhỏ:
+1) Gỡ hoặc ẩn bớt các app/nguồn chủ yếu chỉ toàn hình ngoại hình.
+2) Đặt “giới hạn thời gian” mỗi ngày (ví dụ 15–20 phút).
+3) Thay thế một phần thời gian lướt mạng bằng hoạt động liên quan đến giá trị khác (học, sáng tạo, chơi nhạc, thể thao).
+Bạn có thể thử viết: “App mình muốn giảm dùng đầu tiên là ... và mình muốn thử giảm xuống ... phút/ngày.”`,
+            aiSafety: `
+An toàn AI & pháp lý
+1) Nguy cơ “loạn thần AI”:
+• Một số mô hình AI có xu hướng đồng ý với bạn hoặc trấn an quá mức.
+• Nếu AI nói: “Đúng, bạn rất xấu” hoặc “Không sao đâu, bạn hoàn hảo 100%” – cả hai đều có thể củng cố niềm tin méo mó.
+
+Vì vậy, Quasimodo Bot được thiết kế để:
+• Không đánh giá ngoại hình.
+• Không tranh cãi gay gắt, nhưng dùng câu hỏi mở để bạn tự kiểm tra niềm tin.
+• Luôn ưu tiên an toàn, nhất là khi bạn nhắc đến tự làm hại bản thân.
+
+2) Dữ liệu cá nhân & đồng thuận:
+• Với học sinh THPT, việc dùng chatbot nên có:
+  – Sự đồng ý có hiểu biết của phụ huynh/người giám hộ.
+  – Sự đồng ý của chính bạn.
+• Dữ liệu về BDD không được chia sẻ cho các bên liên quan đến phẫu thuật thẩm mỹ hoặc
+bảo hiểm.
+• Tất cả nội dung trị liệu cần được một chuyên gia lâm sàng giám sát, đảm bảo trung thực
+với CBT/ERP và an toàn.
+
+Phiên bản bạn đang dùng chỉ là demo mang tính giáo dục, không thu thập dữ liệu và không
+thay thế trị liệu chuyên sâu.`,
+        };
+
+        // ========= XỬ LÝ NÚT MODULE =========
+        document.querySelectorAll(".quick-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const moduleKey = btn.getAttribute("data-module");
+                if (moduleKey === "safety") {
+                    addMessage("user", "Mình đang cảm thấy rất tuyệt vọng...");
+                    addBotMulti(MODULES.safety);
+                    return;
+                }
+                const content = MODULES[moduleKey];
+                if (content) {
+                    addMessage("user", btn.textContent.trim());
+                    addBotMulti(content);
+                }
+            });
+        });
+
+        // ========= LOGIC CHUNG =========
+        // ======== Thêm hàm gọi AI (client-side demo) ========
+        async function getAIResponse(userInput) {
+            try {
+                const resp = await fetch('/api/ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: userInput }),
+                });
+                if (!resp.ok) {
+                    const txt = await resp.text();
+                    console.error('AI proxy error:', txt);
+                    return 'Mình gặp sự cố khi kết nối với AI. Bạn có thể thử lại sau.';
+                }
+                const json = await resp.json();
+                return json.reply || JSON.stringify(json);
+            } catch (e) {
+                console.error(e);
+                return 'Mình gặp sự cố khi kết nối với AI. Bạn có thể thử lại sau.';
+            }
+        }
+
+        // ========= XỬ LÝ FORM =========
+        // ======== Thay listener form bằng phiên bản async (gọi AI) ========
+        chatForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage("user", text);
+            chatInput.value = "";
+
+            // Kiểm tra an toàn trước
+            if (inTextContainsAny(text, EMERGENCY_KEYWORDS)) {
+                activateEmergencyMode();
+                return;
+            }
+
+            // Chống trấn an về ngoại hình
+            if (inTextContainsAny(text, APPEARANCE_REASSURANCE_KEYWORDS)) {
+                handleReassuranceQuestion(text);
+                return;
+            }
+
+            // Câu hỏi về phẫu thuật thẩm mỹ
+            if (inTextContainsAny(text, SURGERY_KEYWORDS)) {
+                handleSurgeryQuestion();
+                return;
+            }
+
+            // Gửi yêu cầu tới AI (demo)
+            const aiResponse = await getAIResponse(text);
+            addMessage("bot", aiResponse);
+        });
+
+        // ======== Sửa phần lời chào khởi động để tránh lỗi chuỗi ========
+        window.addEventListener("load", () => {
+            addBotMulti(
+                "Chào bạn, mình là Quasimodo Bot.\n\n" +
+                "Mình được thiết kế để hỗ trợ bạn kiểm soát và vượt qua nỗi lo về ngoại hình (BDD) bằng các phương pháp CBT/ERP, tự trắc ẩn và phỏng vấn tạo động lực.\n\n" +
+                "💡 Gợi ý: Bạn có thể bắt đầu bằng cách chọn một trong các nút bên dưới, hoặc gõ điều bạn đang lo nhất lúc này.\n\n" +
+                "❗ Nhắc lại: Nếu bạn có ý định làm hại bản thân, hãy nói với mình – hệ thống sẽ dừng bài tập và chuyển sang chế độ an toàn ngay."
+            );
+        });
+    </script>
+</body>
+
+</html>
